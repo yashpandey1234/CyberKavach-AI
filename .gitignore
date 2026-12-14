@@ -17,3 +17,8 @@ Project/database/
 .idea/
 Thumbs.db
 .DS_Store
+.env
+.venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
