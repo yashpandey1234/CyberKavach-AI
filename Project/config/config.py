@@ -1,3 +1,6 @@
+import os
+
+
 ORGANISATION_NAME = "Merrowfield Digital"
 
 HUB_CODE_BY_HUB = {
@@ -737,12 +740,19 @@ CHAT_AUDIT_MAX_ROWS = 200
 CHAT_AUDIT_RECENT_ROWS = 25
 
 
-API_HOST = "0.0.0.0"
-API_PORT = 8081
+# API_HOST = "0.0.0.0"
+
+API_HOST = os.getenv("API_HOST", "127.0.0.1")
+# API_PORT = 8081
+API_PORT = int(os.getenv("PORT", "8081"))
 API_TITLE = "BreachWatch AI API"
 
 
-API_BASE_URL = "http://localhost:8081"
+# API_BASE_URL = "http://localhost:8081"
+API_BASE_URL = os.getenv(
+    "API_BASE_URL",
+    f"http://127.0.0.1:{API_PORT}"
+).rstrip("/")
 API_REQUEST_TIMEOUT_SECONDS = 180
 
 DASHBOARD_TITLE = "BreachWatch AI"
